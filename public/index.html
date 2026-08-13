@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BugTrack - Bug Tracking System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>BugTrack</h1>
+    <div id="userInfo"></div>
+    <button id="guideToggle" class="link-btn" onclick="toggleGuide()">Guide</button>
+    <button id="logoutBtn" class="hidden">Logout</button>
+  </header>
+
+  <main>
+    <section id="authSection" class="card">
+      <div id="loginBox">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <input id="loginEmail" type="email" placeholder="Email" required>
+          <input id="loginPassword" type="password" placeholder="Password" required>
+          <button>Login</button>
+        </form>
+        <p id="authMessage"></p>
+        <p class="switch-auth">Don't have an account?
+          <button type="button" class="link-btn" onclick="showRegister()">Register here</button>
+        </p>
+      </div>
+
+      <div id="registerBox" class="hidden">
+        <h2>Create Account</h2>
+        <form id="registerForm">
+          <input id="registerName" type="text" placeholder="Full name" required>
+          <input id="registerEmail" type="email" placeholder="Email" required>
+          <input id="registerPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+          <input id="registerConfirmPassword" type="password" placeholder="Confirm password" minlength="6" required>
+          <select id="registerRole">
+            <option value="tester">Tester</option>
+            <option value="developer">Developer</option>
+          </select>
+          <button>Register</button>
+        </form>
+        <p id="registerMessage"></p>
+        <p class="switch-auth">Already have an account?
+          <button type="button" class="link-btn" onclick="showLogin()">Login here</button>
+        </p>
+      </div>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div id="roleBanner" class="portal-banner"></div>
+      <div class="stats" id="stats"></div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Report a Bug</h2>
+          <form id="bugForm">
+            <input id="title" placeholder="Bug title" required>
+            <textarea id="description" placeholder="Describe the problem" required></textarea>
+            <select id="priority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+              <option>Critical</option>
+            </select>
+            <select id="assignee"><option value="">Unassigned</option></select>
+            <button>Submit Bug</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Search & Filter</h2>
+          <input id="search" placeholder="Search title or description">
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option>Open</option><option>Assigned</option><option>In Progress</option>
+            <option>Fixed</option><option>Tested</option><option>Closed</option>
+          </select>
+          <select id="priorityFilter">
+            <option value="">All priorities</option>
+            <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
+          </select>
+          <button onclick="loadBugs()">Apply Filters</button>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Bug List</h2>
+        <div id="bugs"></div>
+      </section>
+
+      <section id="detail" class="card hidden">
+        <h2 id="detailTitle"></h2>
+        <p id="detailDescription"></p>
+        <div id="detailMeta"></div>
+
+        <div class="row">
+          <select id="detailStatus">
+            <option>Open</option><option>Assigned</option><option>In Progress</option>
+            <option>Fixed</option><option>Tested</option><option>Closed</option>
+          </select>
+          <select id="detailPriority">
+            <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
+          </select>
+          <select id="detailAssignee"></select>
+          <button onclick="updateBug()">Update Bug</button>
+          <button id="markFixedBtn" class="hidden" onclick="markFixed()">Mark Fixed</button>
+          <button id="closeBtn" class="hidden" onclick="closeBug()">Close</button>
+        </div>
+
+        <h3>Comments</h3>
+        <div id="comments"></div>
+        <form id="commentForm">
+          <input id="comment" placeholder="Write a comment..." required>
+          <button>Add Comment</button>
+        </form>
+
+        <h3>History</h3>
+        <div id="history"></div>
+      </section>
+      <section id="guide" class="card hidden">
+        <h2>Quick Guide</h2>
+        <div id="guideContent">
+          <p>Use the guide toggle to show role-specific steps.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
