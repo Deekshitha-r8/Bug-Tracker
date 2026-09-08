@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -10,12 +11,19 @@ const JWT_SECRET = process.env.JWT_SECRET || "change-this-secret-in-production";
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
+  port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "bugtracker",
-  waitForConnections: true,
-  connectionLimit: 10
 });
+pool.getConnection()
+  .then((connection) => {
+    console.log("✅ Connected to Ubuntu MySQL database!");
+    connection.release();
+  })
+  .catch((err) => {
+    console.error("❌ Database connection failed:", err.message);
+  });
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
